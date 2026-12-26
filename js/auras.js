@@ -13,17 +13,22 @@ export const RARITIES = {
 };
 
 export const AURAS = [
-  { id: 'sunfall',  name: 'Sunfall',  rarity: 'legendary', color: '#ffd34d', edge: '#ffb400' },
-  { id: 'crimson',  name: 'Crimson',  rarity: 'legendary', color: '#e8283c', edge: '#a80d1f' },
-  { id: 'void',     name: 'Void',     rarity: 'epic',      color: '#8f3dff', edge: '#5a1fb0' },
-  { id: 'dead',     name: 'Dead',     rarity: 'epic',      color: '#0f5a24', edge: '#2fbf55',
+  { id: 'starscourge', name: 'Starscourge', rarity: 'legendary', color: '#ff5a3d', edge: '#b02a10' },
+  { id: 'nihility', name: 'Nihility', rarity: 'legendary', color: '#d8d8ff', edge: '#7f7fb8' },
+  { id: 'celestial-divine', name: 'Celestial: Divine', rarity: 'legendary', color: '#ffe9a0', edge: '#c9a53a' },
+  { id: 'solar-solstice', name: 'Solar: Solstice', rarity: 'epic', color: '#ffb347', edge: '#c26a10' },
+  { id: 'bounded-unbound', name: 'Bounded Unbound', rarity: 'epic', color: '#ff4fd8', edge: '#a31b8a' },
+  { id: 'magnetic-reverse-polarity', name: 'Magnetic: Reverse Polarity', rarity: 'epic', color: '#7aa7ff', edge: '#2d56b8' },
+  { id: 'dead', name: 'Dead', rarity: 'epic', color: '#0f5a24', edge: '#2fbf55',
     glow: '#06330f', labelColor: '#6dff8e', special: 'dead' },
-  { id: 'tide',     name: 'Tide',     rarity: 'rare',      color: '#3d7bff', edge: '#1f4fd0' },
-  { id: 'glacier',  name: 'Glacier',  rarity: 'rare',      color: '#9ff0ff', edge: '#4fd3f0' },
-  { id: 'ember',    name: 'Ember',    rarity: 'uncommon',  color: '#ff8a3d', edge: '#e0581a' },
-  { id: 'sprout',   name: 'Sprout',   rarity: 'uncommon',  color: '#9cf07a', edge: '#4fbf3a' },
-  { id: 'dust',     name: 'Dust',     rarity: 'common',    color: '#efe4c8', edge: '#b9a878' },
-  { id: 'mist',     name: 'Mist',     rarity: 'common',    color: '#d6e2ee', edge: '#8fa6bd' },
+  { id: 'glacier', name: 'Glacier', rarity: 'rare', color: '#9ff0ff', edge: '#4fd3f0' },
+  { id: 'twilight', name: 'Twilight', rarity: 'rare', color: '#8f7bff', edge: '#5a46c9' },
+  { id: 'lunar-full-moon', name: 'Lunar: Full Moon', rarity: 'rare', color: '#e8ecff', edge: '#9aa6d8' },
+  { id: 'arcane', name: 'Arcane', rarity: 'rare', color: '#5ad0ff', edge: '#1f7fb0' },
+  { id: 'aquatic-flame', name: 'Aquatic: Flame', rarity: 'uncommon', color: '#3ee0d0', edge: '#1a9c90' },
+  { id: 'virtual', name: 'Virtual', rarity: 'uncommon', color: '#c0ff7a', edge: '#78b83a' },
+  { id: 'starrider', name: 'StarRider', rarity: 'common', color: '#ffd0f0', edge: '#b080a8' },
+  { id: 'celestial', name: 'Celestial', rarity: 'common', color: '#a8e0ff', edge: '#5a9ec8' },
 ];
 
 export function findAura(id) {

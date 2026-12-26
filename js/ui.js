@@ -25,7 +25,9 @@ export function buildStrip(winner, filler, winIndex) {
     const el = document.createElement('div');
     el.className = 'card';
     el.style.setProperty('--rc', RARITIES[aura.rarity].color);
-    el.innerHTML = '<div class="rar"></div><div class="txt">???</div>';
+    // Only the winning card hides its name. Every other card shows its real aura name.
+    const label = i === winIndex ? '???' : aura.name.toUpperCase();
+    el.innerHTML = `<div class="rar"></div><div class="txt${i === winIndex ? '' : ' small'}">${label}</div>`;
     strip.appendChild(el);
   }
   strip.style.transform = 'translate3d(0,0,0)';
@@ -63,7 +65,9 @@ export function spin(winIndex, duration) {
 export async function reveal(card, aura) {
   card.classList.add('flip');
   await sleep(200);
-  card.querySelector('.txt').textContent = aura.name.toUpperCase();
+  const txt = card.querySelector('.txt');
+  txt.textContent = aura.name.toUpperCase();
+  txt.classList.add('small');
   card.style.setProperty('--aura', aura.color);
   card.style.setProperty('--aura-text', aura.labelColor || aura.color);
   card.classList.add('revealed');
