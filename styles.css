@@ -228,6 +228,12 @@ button, input { font-family: inherit; color: inherit; }
 .card.revealed {
   background: color-mix(in srgb, var(--aura) 30%, #100d1d);
   border-color: var(--aura);
+  animation: reveal-glow 0.6s steps(3) 2;
+}
+@keyframes reveal-glow {
+  0% { box-shadow: 0 0 0 0 var(--aura), inset 0 0 0 4px #2f2855; }
+  50% { box-shadow: 0 0 0 8px var(--aura), inset 0 0 0 4px #2f2855; }
+  100% { box-shadow: 0 0 0 0 var(--aura), inset 0 0 0 4px #2f2855; }
 }
 .card.revealed .rar { background: var(--aura); }
 .card.revealed .txt { color: var(--aura-text); }
@@ -241,6 +247,12 @@ button, input { font-family: inherit; color: inherit; }
   background: var(--gold);
   box-shadow: 0 0 0 2px var(--edge);
   z-index: 2;
+}
+.marker.tick { animation: tick 0.12s steps(2) 1; }
+@keyframes tick {
+  0% { transform: translateX(2px); }
+  50% { transform: translateX(-2px); }
+  100% { transform: translateX(0); }
 }
 .marker::before,
 .marker::after {

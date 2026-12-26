@@ -1,13 +1,14 @@
 // Scene state, movement, and the per-frame canvas draw.
 import { WORLD, buildGrass } from './grass.js';
 import {
-  CHAR_ROWS, CHAR_PAL, HAND_ROWS, HAND_PAL, MOUND_ROWS, MOUND_PAL,
-  rowsToCanvas, outlineCanvas, glowCanvas, ringCanvas,
+  CHAR_ROWS, CHAR_PAL, MOUND_ROWS, MOUND_PAL,
+  rowsToCanvas, outlineCanvas, glowCanvas, ringCanvas, handCanvas,
 } from './pixel.js';
 
 const CHAR = rowsToCanvas(CHAR_ROWS, CHAR_PAL);
-const HAND = rowsToCanvas(HAND_ROWS, HAND_PAL);
 const MOUND = rowsToCanvas(MOUND_ROWS, MOUND_PAL);
+const HAND_OPEN = handCanvas(0);
+const HAND_CURL = handCanvas(1);
 const GRASS = buildGrass();
 
 const assetCache = new Map();
@@ -35,10 +36,25 @@ export function createScene() {
     aura: null,
     hand: { mode: 'none', t: 0 },
     particles: [],
+    dirt: [],
   };
 }
 
-// animate=true plays the zombie-hand sequence for Dead; false snaps to the end state.
+function burstDirt(scene, count) {
+  for (let i = 0; i < count; i++) {
+    scene.dirt.push({
+      x: scene.px + (Math.random() * 12 - 6),
+      y: scene.py - 1,
+      vx: Math.random() * 16 - 8,
+      vy: -(16 + Math.random() * 18),
+      life: 0,
+      max: 0.45 + Math.random() * 0.45,
+      c: Math.random() < 0.6 ? '#6e4b2e' : '#4a3320',
+    });
+  }
+}
+
+// animate=true plays the hand sequence for Undead; false snaps to the end state.
 export function setAura(scene, aura, animate) {
   const prev = scene.aura;
   scene.aura = aura;
@@ -46,8 +62,10 @@ export function setAura(scene, aura, animate) {
   const isDead = aura && aura.special === 'dead';
   if (isDead && !wasDead) {
     scene.hand = animate ? { mode: 'rise', t: 0 } : { mode: 'grip', t: 0 };
+    if (animate) burstDirt(scene, 14);
   } else if (!isDead && wasDead) {
     scene.hand = animate ? { mode: 'sink', t: 0 } : { mode: 'none', t: 0 };
+    if (animate) burstDirt(scene, 10);
   } else if (!aura) {
     scene.hand = { mode: 'none', t: 0 };
   }
@@ -65,10 +83,10 @@ export function step(scene, dt, dx, dy) {
 
   const hand = scene.hand;
   hand.t += dt;
-  if (hand.mode === 'rise' && hand.t >= 0.8) scene.hand = { mode: 'grip', t: 0 };
+  if (hand.mode === 'rise' && hand.t >= 0.7) scene.hand = { mode: 'grip', t: 0 };
   if (hand.mode === 'sink' && hand.t >= 0.6) scene.hand = { mode: 'none', t: 0 };
 
-  // Dead gives off green wisps from the ground.
+  // Undead gives off green wisps from the ground.
   if (scene.aura && scene.aura.special === 'dead' && Math.random() < dt * 9) {
     scene.particles.push({
       x: scene.px + (Math.random() * 16 - 8),
@@ -84,25 +102,35 @@ export function step(scene, dt, dx, dy) {
     p.y += p.vy * dt;
   }
   scene.particles = scene.particles.filter((p) => p.life < p.max);
+
+  for (const d of scene.dirt) {
+    d.life += dt;
+    d.vy += 70 * dt;
+    d.x += d.vx * dt;
+    d.y += d.vy * dt;
+  }
+  scene.dirt = scene.dirt.filter((d) => d.life < d.max && d.y < scene.py + 2);
 }
 
 function drawHand(ctx, scene, px, py) {
   const { mode, t } = scene.hand;
   let off = 0;
-  if (mode === 'rise') off = Math.round(8 * (1 - easeOut(clamp(t / 0.8, 0, 1))));
-  else if (mode === 'sink') off = Math.round(8 * easeOut(clamp(t / 0.6, 0, 1)));
+  if (mode === 'rise') off = Math.round(12 * (1 - easeOut(clamp(t / 0.7, 0, 1))));
+  else if (mode === 'sink') off = Math.round(12 * easeOut(clamp(t / 0.6, 0, 1)));
   else if (mode !== 'grip') return;
 
-  // Shake a little while holding on.
-  const shake = mode === 'grip' && Math.floor(t * 6) % 2 === 0 ? 0 : mode === 'grip' ? 1 : 0;
-  const hx = px - 5 + shake;
-  const hy = py - 6 + off;
+  // While gripping, the fingers flex and the hand tugs left and right.
+  const sprite = mode === 'grip' && Math.floor(t * 4) % 2 === 1 ? HAND_CURL : HAND_OPEN;
+  const tug = mode === 'grip' && Math.floor(t * 2) % 2 === 1 ? 1 : 0;
 
+  // The sprite includes a 1px outline, so its origin sits one pixel up and left.
+  const hx = px - 6 + tug;
+  const hy = py - 9 + off;
   ctx.save();
   ctx.beginPath();
   ctx.rect(0, 0, ctx.canvas.width, py + 1); // never show it below the ground line
   ctx.clip();
-  ctx.drawImage(HAND, hx, hy);
+  ctx.drawImage(sprite, hx, hy);
   ctx.restore();
 }
 
@@ -147,10 +175,14 @@ export function render(ctx, W, H, scene) {
   if (aura && aura.special === 'dead') drawHand(ctx, scene, px, py);
 
   for (const p of scene.particles) {
-    const a = 1 - p.life / p.max;
-    ctx.globalAlpha = a;
+    ctx.globalAlpha = 1 - p.life / p.max;
     ctx.fillStyle = p.c;
     ctx.fillRect(Math.round(p.x - camX), Math.round(p.y - camY), 1, 1);
+  }
+  for (const d of scene.dirt) {
+    ctx.globalAlpha = 1 - d.life / d.max;
+    ctx.fillStyle = d.c;
+    ctx.fillRect(Math.round(d.x - camX), Math.round(d.y - camY), 1, 1);
   }
   ctx.globalAlpha = 1;
 
