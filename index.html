@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Aura Roll</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="world"></canvas>
+
+  <div id="aura-label" hidden>
+    <div class="odds"></div>
+    <div class="name"></div>
+  </div>
+
+  <button id="inv-btn" title="Inventory (I)" aria-label="Open inventory">
+    <img id="bag-icon" alt="">
+  </button>
+
+  <div id="hud" class="panel">
+    <div>ROLLS <span id="hud-rolls">0</span></div>
+    <div>AURA <span id="hud-aura">NONE</span></div>
+  </div>
+
+  <div id="dock">
+    <button id="auto-btn" class="pxbtn" type="button">AUTO: OFF</button>
+    <button id="roll-btn" class="pxbtn big" type="button">ROLL AURA</button>
+  </div>
+
+  <div id="case" class="hidden" aria-live="polite">
+    <div class="case-title">AURA CASE</div>
+    <div id="case-window">
+      <div id="strip"></div>
+      <div class="marker"></div>
+    </div>
+  </div>
+
+  <div id="inv" class="hidden" role="dialog" aria-modal="true" aria-label="Aura storage">
+    <div class="panel inv-panel">
+      <div class="inv-head">
+        <span class="inv-title">AURA STORAGE</span>
+        <button id="inv-close" type="button" aria-label="Close">X</button>
+      </div>
+      <div class="inv-body">
+        <aside class="info" id="info"></aside>
+        <section class="grid-wrap">
+          <input id="search" type="text" placeholder="SEARCH" autocomplete="off">
+          <div id="grid"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
