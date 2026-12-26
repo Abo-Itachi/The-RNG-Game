@@ -12,23 +12,27 @@ export const RARITIES = {
   common:    { name: 'Common',    label: '1 in 2',   color: '#b8c0c8', rank: 1, chance: null },
 };
 
+// Names and tier grouping from the Sol's RNG wiki Auras page.
+// Common (1/2) and Uncommon (1/4) match the wiki's own rarities exactly.
 export const AURAS = [
-  { id: 'starscourge', name: 'Starscourge', rarity: 'legendary', color: '#ff5a3d', edge: '#b02a10' },
-  { id: 'nihility', name: 'Nihility', rarity: 'legendary', color: '#d8d8ff', edge: '#7f7fb8' },
-  { id: 'celestial-divine', name: 'Celestial: Divine', rarity: 'legendary', color: '#ffe9a0', edge: '#c9a53a' },
-  { id: 'solar-solstice', name: 'Solar: Solstice', rarity: 'epic', color: '#ffb347', edge: '#c26a10' },
-  { id: 'bounded-unbound', name: 'Bounded Unbound', rarity: 'epic', color: '#ff4fd8', edge: '#a31b8a' },
-  { id: 'magnetic-reverse-polarity', name: 'Magnetic: Reverse Polarity', rarity: 'epic', color: '#7aa7ff', edge: '#2d56b8' },
-  { id: 'dead', name: 'Dead', rarity: 'epic', color: '#0f5a24', edge: '#2fbf55',
+  { id: 'common', name: 'Common', rarity: 'common', color: '#e8e8e8', edge: '#9a9a9a' },
+  { id: 'natural', name: 'Natural', rarity: 'common', color: '#8be07a', edge: '#3f9a3a' },
+  { id: 'uncommon', name: 'Uncommon', rarity: 'uncommon', color: '#7dd3fc', edge: '#2a7fb0' },
+  { id: 'good', name: 'Good', rarity: 'uncommon', color: '#ffe27a', edge: '#c99a1a' },
+  { id: 'rare', name: 'Rare', rarity: 'rare', color: '#60a5fa', edge: '#1e50a0' },
+  { id: 'divinus', name: 'Divinus', rarity: 'rare', color: '#fde68a', edge: '#b8860b' },
+  { id: 'crystallized', name: 'Crystallized', rarity: 'rare', color: '#c4b5fd', edge: '#6d4fc9' },
+  { id: 'dizzy', name: 'Dizzy', rarity: 'rare', color: '#f9a8d4', edge: '#b03a7a' },
+  { id: 'glacier', name: 'Glacier', rarity: 'epic', color: '#9ff0ff', edge: '#4fd3f0' },
+  { id: 'magnetic', name: 'Magnetic', rarity: 'epic', color: '#7aa7ff', edge: '#2d56b8' },
+  { id: 'ash', name: 'Ash', rarity: 'epic', color: '#9ca3af', edge: '#4b5563' },
+  { id: 'precious', name: 'Precious', rarity: 'epic', color: '#ff8fd1', edge: '#b0307a' },
+  { id: 'undead', name: 'Undead', rarity: 'epic', color: '#0f5a24', edge: '#2fbf55',
     glow: '#06330f', labelColor: '#6dff8e', special: 'dead' },
-  { id: 'glacier', name: 'Glacier', rarity: 'rare', color: '#9ff0ff', edge: '#4fd3f0' },
-  { id: 'twilight', name: 'Twilight', rarity: 'rare', color: '#8f7bff', edge: '#5a46c9' },
-  { id: 'lunar-full-moon', name: 'Lunar: Full Moon', rarity: 'rare', color: '#e8ecff', edge: '#9aa6d8' },
-  { id: 'arcane', name: 'Arcane', rarity: 'rare', color: '#5ad0ff', edge: '#1f7fb0' },
-  { id: 'aquatic-flame', name: 'Aquatic: Flame', rarity: 'uncommon', color: '#3ee0d0', edge: '#1a9c90' },
-  { id: 'virtual', name: 'Virtual', rarity: 'uncommon', color: '#c0ff7a', edge: '#78b83a' },
-  { id: 'starrider', name: 'StarRider', rarity: 'common', color: '#ffd0f0', edge: '#b080a8' },
-  { id: 'celestial', name: 'Celestial', rarity: 'common', color: '#a8e0ff', edge: '#5a9ec8' },
+  { id: 'lunar', name: 'Lunar', rarity: 'legendary', color: '#e8ecff', edge: '#9aa6d8' },
+  { id: 'solar', name: 'Solar', rarity: 'legendary', color: '#ffb347', edge: '#c26a10' },
+  { id: 'starlight', name: 'Starlight', rarity: 'legendary', color: '#fff3b0', edge: '#d4a017' },
+  { id: 'starrider', name: 'StarRider', rarity: 'legendary', color: '#ff7a59', edge: '#b8381a' },
 ];
 
 export function findAura(id) {

@@ -30,18 +30,38 @@ export const CHAR_ROWS = [
   '.kffk..kffk.',
 ];
 
-// Zombie hand that climbs out of the dirt and wraps around the foot.
-export const HAND_PAL = { g: '#9ccf6e', G: '#5f8f45', k: '#14200f' };
-export const HAND_ROWS = [
-  '..g.g.g..',
-  '.kgkgkgk.',
-  '.kggggggk',
-  'kggggggGk',
-  'kggggggGk',
-  '.kggggGk.',
-  '..kGGGk..',
-  '...kkk...',
-];
+// Zombie hand, drawn as a pixel grid. `curl` 1 is the flexed frame used while gripping.
+const HAND_TONE = { L: '#a7d37c', S: '#6f9a4a', N: '#2b3a1e' };
+export function handCanvas(curl) {
+  const W = 10;
+  const H = 12;
+  const g = Array.from({ length: H }, () => Array(W).fill('.'));
+  const fill = (x0, y0, x1, y1, ch) => {
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) g[y][x] = ch;
+  };
+  fill(0, 4, 9, 9, 'L');          // palm
+  g[4][0] = '.';                  // rounded corners
+  g[8][0] = '.';
+  g[8][8] = '.';
+  fill(8, 4, 10, 7, 'L');         // thumb
+  const fingers = [[0, 2], [3, 5], [6, 8]];
+  const tops = curl ? [2, 2, 1] : [1, 0, 1];
+  fingers.forEach(([x0, x1], i) => {
+    fill(x0, tops[i], x1, 4, 'L');
+    g[tops[i]][x0] = 'N';         // dark nail on each fingertip
+  });
+  fill(3, 9, 6, 12, 'S');         // wrist, under the ground line
+  // Right side in shade for a little volume.
+  for (let y = 0; y < H; y++) for (let x = 6; x < W; x++) if (g[y][x] === 'L') g[y][x] = 'S';
+  const body = rowsToCanvas(g.map((r) => r.join('')), HAND_TONE);
+  const out = document.createElement('canvas');
+  out.width = body.width + 2;
+  out.height = body.height + 2;
+  const ctx = out.getContext('2d');
+  ctx.drawImage(outlineCanvas(body, '#15200f'), 0, 0);
+  ctx.drawImage(body, 1, 1);
+  return out;
+}
 
 // Dirt mound that sits under the foot while the hand is out.
 export const MOUND_PAL = { D: '#4a3320', d: '#6e4b2e' };

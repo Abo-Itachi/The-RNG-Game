@@ -43,17 +43,28 @@ export function hideCase() {
 }
 
 // Slide the strip so the winning card lands under the marker, with a small random offset.
+// The marker ticks each time a card passes under it, and the strip eases out slowly.
 export function spin(winIndex, duration) {
   const strip = $('#strip');
+  const marker = document.querySelector('.marker');
   const center = $('#case-window').clientWidth / 2;
   const jitter = (Math.random() * 2 - 1) * (CARD_W / 2 - 14);
   const end = center - (PAD + winIndex * PITCH + CARD_W / 2) + jitter;
   return new Promise((resolve) => {
     const t0 = performance.now();
+    let lastIdx = -1;
     const frame = (now) => {
       const t = Math.min(1, (now - t0) / duration);
-      const e = 1 - Math.pow(1 - t, 4);
-      strip.style.transform = `translate3d(${(end * e).toFixed(2)}px,0,0)`;
+      const e = 1 - Math.pow(1 - t, 5);
+      const x = end * e;
+      strip.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
+      const idx = Math.round((center - x - PAD - CARD_W / 2) / PITCH);
+      if (idx !== lastIdx) {
+        lastIdx = idx;
+        marker.classList.remove('tick');
+        void marker.offsetWidth;
+        marker.classList.add('tick');
+      }
       if (t < 1) requestAnimationFrame(frame);
       else resolve();
     };
